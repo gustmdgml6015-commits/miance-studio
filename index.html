@@ -140,6 +140,13 @@ legend{font-size:13px;color:#888;margin-bottom:12px}
 .film-cap small{display:block;margin-top:8px;font-size:13px;color:var(--mute);letter-spacing:0;font-weight:400}
 .film-cap p.out{opacity:0}
 
+.kv3d{position:relative;margin-top:clamp(40px,6vw,80px)}
+.kv3d figure{margin:0}
+.kv3d .frame{aspect-ratio:16/9;overflow:hidden;background:#f2f2f2}
+.kv3d img{width:100%;height:100%;object-fit:cover;display:block}
+.kv3d figcaption{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;word-break:keep-all;font-size:13px;color:var(--mute);padding-top:12px}
+.kv3d figcaption span:first-child{color:var(--ink)}
+
 .rise{opacity:0;transform:translateY(28px);transition:opacity 1s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
 .rise.in{opacity:1;transform:none}
 
@@ -183,9 +190,16 @@ legend{font-size:13px;color:#888;margin-bottom:12px}
 <section class="film" id="identity" aria-labelledby="idt">
  <div class="stage">
   <svg id="kv" role="img" aria-label="miance 로고가 기준선과 원을 따라 한 글자씩 그려지고, 마지막에 검은 오간자 질감이 로고 안을 채우는 모션"></svg>
-  <div class="film-top"><div class="wrap"><span id="idt" lang="en">Identity in motion</span><span id="fstep">01 / 04</span></div></div>
+  <div class="film-top"><div class="wrap"><span id="idt" lang="en">Identity in motion</span><span id="fstep">01 / 03</span></div></div>
   <div class="film-cap"><div class="wrap"><p id="fcap"></p></div></div>
  </div>
+</section>
+
+<section class="wrap kv3d rise" aria-label="Key visual">
+ <figure>
+  <div class="frame"><img src="keyvisual.jpg" alt="흰 배경 위 검은 유리 아치와 C자 곡선, 투명 아크릴 링과 기둥, 연회색 유리 구슬, 그 뒤로 흐르는 검은 오간자" loading="lazy" width="2000" height="1125"></div>
+  <figcaption><span>글자에서 찾은 형태를, 손에 잡히는 오브제로.</span><span lang="en">Key visual · Motifs made physical</span></figcaption>
+ </figure>
 </section>
 
 <section class="s wrap" id="studio">
@@ -349,6 +363,8 @@ const loop=()=>{if(!live)return;const T=target();P+=(T-P)*.14;if(Math.abs(T-P)<1
 draw(P);
 if(!calm)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!live){live=true;requestAnimationFrame(loop)}else if(!v)live=false}).observe(film);
 }
+
+
 
 const form=$('inq'),status=$('status'),pre=$('preview');
 form.addEventListener('submit',async e=>{
